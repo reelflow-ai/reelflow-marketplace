@@ -17,6 +17,16 @@ codex plugin add reelflow-test@reelflow
 
 安装后需要完成 ReelFlow OAuth 授权。当前插件只连接测试环境。
 
+## 随包 Skills
+
+| Skill | 用途 |
+| --- | --- |
+| `reelflow-use` | ReelFlow 项目、画布、节点、模型和报价操作 |
+| `reelflow-storyboard` | 分镜拆解、镜头表、连续性和生成提示词 |
+| `reelflow-camera-direction` | 摄影机运动、人物调度和空间连续性 |
+
+分镜和摄影机 Skill 参考了 LibTV 的创作方法，并按 ReelFlow 当前工具能力重新编写。LibTV 的结构化分镜表、时间线、Blender 和专用成片流程仍需要使用 LibTV Plugin 与 LibTV MCP。
+
 ## 目录结构
 
 ```text
