@@ -24,8 +24,9 @@ codex plugin add reelflow-test@reelflow
 | `reelflow-use` | ReelFlow 项目、画布、节点、模型和报价操作 |
 | `reelflow-storyboard` | 分镜拆解、镜头表、连续性和生成提示词 |
 | `reelflow-camera-direction` | 摄影机运动、人物调度和空间连续性 |
+| `reelflow-seedance-prompt` | Seedance 2.5 提示词、参考素材、动作、灯光和声音架构 |
 
-分镜和摄影机 Skill 参考了 LibTV 的创作方法，并按 ReelFlow 当前工具能力重新编写。LibTV 的结构化分镜表、时间线、Blender 和专用成片流程仍需要使用 LibTV Plugin 与 LibTV MCP。
+分镜、摄影机和 Seedance Skill 参考了 LibTV 与 Seedance 2.5 的生产方法，并按 ReelFlow 当前工具能力重新编写。Skill 可以独立完成分镜和提示词设计。用户要求落画布时，再通过 ReelFlow MCP 交接到节点。LibTV 的结构化分镜表、时间线、Blender 和专用成片流程仍需要使用 LibTV Plugin 与 LibTV MCP。
 
 ## 目录结构
 

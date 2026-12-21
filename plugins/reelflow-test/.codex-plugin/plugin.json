@@ -1,6 +1,6 @@
 {
   "name": "reelflow-test",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "在 Codex 中连接 ReelFlow 测试环境进行画布创作。",
   "author": {
     "name": "ReelFlow",
@@ -12,10 +12,14 @@
   "interface": {
     "displayName": "ReelFlow Test",
     "shortDescription": "ReelFlow 测试环境画布和媒体创作",
-    "longDescription": "通过 ReelFlow MCP 连接测试环境，读取项目和画布，创建并编辑节点，查询模型和报价，并使用 ReelFlow 分镜与摄影机调度 Skill 规划可执行的影像创作。",
+    "longDescription": "通过 ReelFlow MCP 连接测试环境，读取项目和画布，创建并编辑节点，查询模型和报价，并使用企业级分镜、摄影机调度和 Seedance 2.5 提示词 Skill 规划可执行的影像创作。",
     "developerName": "ReelFlow",
     "category": "Creativity",
-    "capabilities": ["Read", "Write", "Interactive"],
+    "capabilities": [
+      "Read",
+      "Write",
+      "Interactive"
+    ],
     "brandColor": "#6D5DFB",
     "websiteURL": "https://reelflow.ai",
     "logo": "./assets/reelflow-icon.svg",
@@ -24,7 +28,8 @@
       "查看我在 ReelFlow 中的项目",
       "读取 ReelFlow 画布并帮我创建节点",
       "查询 ReelFlow 可用的图片和视频模型",
-      "把这个创意整理成 ReelFlow 分镜和镜头调度方案"
+      "把这个创意整理成 ReelFlow 分镜和镜头调度方案",
+      "把这个镜头改写成生产级 Seedance 2.5 提示词"
     ]
   },
   "mcpServers": "./.mcp.json"
