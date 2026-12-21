@@ -1,0 +1,20 @@
+{
+  "name": "reelflow",
+  "interface": {
+    "displayName": "ReelFlow"
+  },
+  "plugins": [
+    {
+      "name": "reelflow-test",
+      "source": {
+        "source": "local",
+        "path": "./plugins/reelflow-test"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Creativity"
+    }
+  ]
+}

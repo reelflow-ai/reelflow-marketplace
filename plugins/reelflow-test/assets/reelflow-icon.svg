@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="ReelFlow">
+  <rect width="64" height="64" rx="16" fill="#6D5DFB"/>
+  <path d="M17 18h30v8H26v7h17v8H26v13h-9V18Z" fill="white"/>
+  <circle cx="47" cy="49" r="5" fill="#A9A0FF"/>
+</svg>

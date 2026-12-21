@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "reelflow-test": {
+      "type": "http",
+      "url": "https://mcp-test.reelflow.ai/mcp",
+      "tool_timeout_sec": 1200
+    }
+  }
+}
