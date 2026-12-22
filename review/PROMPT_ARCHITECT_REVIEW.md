@@ -7,17 +7,17 @@
 ## 当前 Skill 文件
 
 ```text
-plugins/reelflow-test/skills/reelflow-storyboard/SKILL.md
-plugins/reelflow-test/skills/reelflow-storyboard/agents/openai.yaml
-plugins/reelflow-test/skills/reelflow-seedance-prompt/SKILL.md
-plugins/reelflow-test/skills/reelflow-seedance-prompt/agents/openai.yaml
+plugins/reelflow/skills/reelflow-storyboard/SKILL.md
+plugins/reelflow/skills/reelflow-storyboard/agents/openai.yaml
+plugins/reelflow/skills/reelflow-seedance-prompt/SKILL.md
+plugins/reelflow/skills/reelflow-seedance-prompt/agents/openai.yaml
 ```
 
 辅助 Skill：
 
 ```text
-plugins/reelflow-test/skills/reelflow-use/SKILL.md
-plugins/reelflow-test/skills/reelflow-camera-direction/SKILL.md
+plugins/reelflow/skills/reelflow-use/SKILL.md
+plugins/reelflow/skills/reelflow-camera-direction/SKILL.md
 ```
 
 ## 参考来源

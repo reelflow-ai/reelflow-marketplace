@@ -5,8 +5,8 @@ import subprocess
 import sys
 from contextlib import contextmanager
 
-SERVER = "reelflow-test"
-ORIGIN = "https://mcp-test.reelflow.ai"
+SERVER = "reelflow"
+ORIGIN = "https://mcp.reelflow.ai"
 ALLOWED = {"list_models", "list_projects", "list_canvases", "get_canvas"}
 
 

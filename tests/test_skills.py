@@ -9,7 +9,7 @@ import yaml
 from jsonschema import Draft202012Validator
 
 HERE = Path(__file__).resolve().parent
-PLUGIN = HERE.parent / "plugins/reelflow-test"
+PLUGIN = HERE.parent / "plugins/reelflow"
 SKILLS = PLUGIN / "skills"
 for directory in ("reelflow-storyboard", "reelflow-use"):
     sys.path.insert(0, str(SKILLS / directory / "scripts"))

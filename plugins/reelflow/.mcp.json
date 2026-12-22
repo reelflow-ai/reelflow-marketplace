@@ -1,8 +1,8 @@
 {
   "mcpServers": {
-    "reelflow-test": {
+    "reelflow": {
       "type": "http",
-      "url": "https://mcp-test.reelflow.ai/mcp",
+      "url": "https://mcp.reelflow.ai/mcp",
       "tool_timeout_sec": 1200,
       "scopes": [
         "account:read",
@@ -12,7 +12,7 @@
         "generation:read"
       ],
       "oauth": {
-        "client_id": "reelflow-codex-test",
+        "client_id": "reelflow-codex-prod",
         "callback_url": "http://127.0.0.1/callback"
       }
     }

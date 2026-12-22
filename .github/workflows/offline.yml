@@ -17,4 +17,4 @@ jobs:
           python-version: ${{ matrix.python }}
       - run: python -m pip install -r tests/requirements.txt
       - run: python -B -m unittest discover -s tests -v
-      - run: python -B plugins/reelflow-test/skills/reelflow-storyboard/scripts/validate_sequence.py tests/fixtures/sequence.json
+      - run: python -B plugins/reelflow/skills/reelflow-storyboard/scripts/validate_sequence.py tests/fixtures/sequence.json

@@ -9,7 +9,7 @@ import tempfile
 import unittest
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parent / "plugins/reelflow-test/skills/reelflow-use/scripts"))
+sys.path.insert(0, str(HERE.parent / "plugins/reelflow/skills/reelflow-use/scripts"))
 from guarded_canvas import execute
 from next_step import fingerprint, next_step
 from validate_sequence import errors

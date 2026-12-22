@@ -5,10 +5,10 @@
   },
   "plugins": [
     {
-      "name": "reelflow-test",
+      "name": "reelflow",
       "source": {
         "source": "local",
-        "path": "./plugins/reelflow-test"
+        "path": "./plugins/reelflow"
       },
       "policy": {
         "installation": "AVAILABLE",

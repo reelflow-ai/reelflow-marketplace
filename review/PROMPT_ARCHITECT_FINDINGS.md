@@ -1,6 +1,6 @@
 # ReelFlow 分镜与 Seedance 2.5 提示词评审
 
-2026-12-22 · `reelflow-test 0.3.0` · 仓库快照 `4d21761`
+2026-12-22 · `reelflow 0.3.0` · 仓库快照 `4d21761`
 
 ## 总体等级　需要修改
 
@@ -21,7 +21,7 @@
 
 ### 1. 单独保存提示词时，流程应在核实写入后结束
 
-[分镜 108–119 行](../plugins/reelflow-test/skills/reelflow-storyboard/SKILL.md#L108)和[提示词 191–215 行](../plugins/reelflow-test/skills/reelflow-seedance-prompt/SKILL.md#L191)都把保存、报价和查任务串在一起。用户要求“只更新现有节点文字”时，分镜路径仍指向新建，两个路径都可能继续询价。报价本身不代表扣费。更容易误判的是已有节点保留了上次的成功预览，本次只修改了文字。
+[分镜 108–119 行](../plugins/reelflow/skills/reelflow-storyboard/SKILL.md#L108)和[提示词 191–215 行](../plugins/reelflow/skills/reelflow-seedance-prompt/SKILL.md#L191)都把保存、报价和查任务串在一起。用户要求“只更新现有节点文字”时，分镜路径仍指向新建，两个路径都可能继续询价。报价本身不代表扣费。更容易误判的是已有节点保留了上次的成功预览，本次只修改了文字。
 
 | 用户意图 | 应执行到哪一步 | 可报告的结果 |
 |---|---|---|
@@ -30,11 +30,11 @@
 | 只询价 | 基于已明确的配置询价，若依赖新增节点须先说明所需写入 | 报价和对应配置，停止 |
 | 请求生成 | 核实当前工具支持的提交方式、报价及确认，提交后关联本次请求与结果 | 无提交能力时说明未提交。旧预览或无关任务不能证明本次完成 |
 
-让两个主 Skill 都引用[操作入口 10–44 行](../plugins/reelflow-test/skills/reelflow-use/SKILL.md#L10)的版本和重试规则。每次写入都要沿用最新返回版本，缺失时重新读取。发生冲突先比对目标字段。新建超时或连线失败时先核对已有节点与边，只补缺项。无法判定前次写入结果时标为未知，停止重复创建。仅使用实时工具支持的字段。
+让两个主 Skill 都引用[操作入口 10–44 行](../plugins/reelflow/skills/reelflow-use/SKILL.md#L10)的版本和重试规则。每次写入都要沿用最新返回版本，缺失时重新读取。发生冲突先比对目标字段。新建超时或连线失败时先核对已有节点与边，只补缺项。无法判定前次写入结果时标为未知，停止重复创建。仅使用实时工具支持的字段。
 
 ### 2. 每镜记录计划状态与已接受片段的实际状态
 
-[分镜 44–54、66–78 行](../plugins/reelflow-test/skills/reelflow-storyboard/SKILL.md#L66)要求逐镜考虑前后关系，但账本只明确要求每场结束时更新。[提示词 28–30、162–168 行](../plugins/reelflow-test/skills/reelflow-seedance-prompt/SKILL.md#L28)已要求续写使用实际结尾，缺少对未知状态和偏差的处理。
+[分镜 44–54、66–78 行](../plugins/reelflow/skills/reelflow-storyboard/SKILL.md#L66)要求逐镜考虑前后关系，但账本只明确要求每场结束时更新。[提示词 28–30、162–168 行](../plugins/reelflow/skills/reelflow-seedance-prompt/SKILL.md#L28)已要求续写使用实际结尾，缺少对未知状态和偏差的处理。
 
 建议两个 Skill 共用下列最小记录。它用于内部交接，无需作为模型正文或 MCP 字段发送。
 
@@ -48,7 +48,7 @@
 
 ### 3. 消除参考素材分工的规则冲突
 
-[提示词 23–27 行](../plugins/reelflow-test/skills/reelflow-seedance-prompt/SKILL.md#L23)要求每份参考有唯一主作用，[示例 139–148 行](../plugins/reelflow-test/skills/reelflow-seedance-prompt/SKILL.md#L139)却让同一视频控制运镜和动作节奏，让同一音频控制节奏和环境声。输入含不同演员、移动机位和背景音乐时，示例会诱导模型带入额外信息。
+[提示词 23–27 行](../plugins/reelflow/skills/reelflow-seedance-prompt/SKILL.md#L23)要求每份参考有唯一主作用，[示例 139–148 行](../plugins/reelflow/skills/reelflow-seedance-prompt/SKILL.md#L139)却让同一视频控制运镜和动作节奏，让同一音频控制节奏和环境声。输入含不同演员、移动机位和背景音乐时，示例会诱导模型带入额外信息。
 
 建议为每份输入记录原标签、唯一主作用、允许继承的属性、禁止迁移的内容。用户明确指定的作用优先。两份素材争夺同一属性且无法确定取舍时，指出冲突并仅确认该项。以下为走查样例，标签沿用假设输入。
 
@@ -64,18 +64,18 @@
 
 | 用例与补充输入 | 规则判定 | 判断依据与复验条件 |
 |---|---|---|
-| 1 · I2V，6 秒，银色旋钮正面有字标，要求高级感 | 部分覆盖 | [结构与检查](../plugins/reelflow-test/skills/reelflow-seedance-prompt/SKILL.md#L150)能约束外观、运镜和终点，未规定如何核对长度。复验时给出可测的用户字数上限，核对交付正文及 6 秒动作区间，平台上限未知时保持未验证 |
-| 2 · 室内双人，甲问“你看过了？”，乙停顿后答“没有。” | 通过 | [分镜](../plugins/reelflow-test/skills/reelflow-storyboard/SKILL.md#L42)和[对白](../plugins/reelflow-test/skills/reelflow-seedance-prompt/SKILL.md#L128)覆盖检查点。甲在左看右，乙在右看左，按原句标说话人和起止，乙先沉默反应再开口，手部静止，口型段机位稳定 |
+| 1 · I2V，6 秒，银色旋钮正面有字标，要求高级感 | 部分覆盖 | [结构与检查](../plugins/reelflow/skills/reelflow-seedance-prompt/SKILL.md#L150)能约束外观、运镜和终点，未规定如何核对长度。复验时给出可测的用户字数上限，核对交付正文及 6 秒动作区间，平台上限未知时保持未验证 |
+| 2 · 室内双人，甲问“你看过了？”，乙停顿后答“没有。” | 通过 | [分镜](../plugins/reelflow/skills/reelflow-storyboard/SKILL.md#L42)和[对白](../plugins/reelflow/skills/reelflow-seedance-prompt/SKILL.md#L128)覆盖检查点。甲在左看右，乙在右看左，按原句标说话人和起止，乙先沉默反应再开口，手部静止，口型段机位稳定 |
 | 3 · 同一房间三镜交钥匙，第二镜提前完成插钥匙 | 部分覆盖 | 已列服装、道具、光线与方向。用上表验证 S03 不再插第二次，未观察到的状态不写成事实 |
 | 4 · 人物图 A、场景图 B、带环绕的动作视频 C，用户指定固定机位 | 需修改 | 参考示例与规则相冲突。复验要求每份素材只承担一项主作用，正文不出现环绕或视频演员身份 |
 | 5 · 只把最终提示词更新到已有节点，该节点有旧预览 | 需修改 | 已有真实对象定位与版本要求。复验要求只更新指定节点，核实新文本，零新建、零无关连线、零询价、零提交，报告本次未生成 |
 
 ## 建议修改
 
-1. **缩短默认交付。** [提示词 178–202 行](../plugins/reelflow-test/skills/reelflow-seedance-prompt/SKILL.md#L178)默认输出八项。用户只要可复制正文时省略空画布字段。用户设定字数时按其口径核对，压缩时优先删重复背景，保留身份、动作、终点和必需台词。
+1. **缩短默认交付。** [提示词 178–202 行](../plugins/reelflow/skills/reelflow-seedance-prompt/SKILL.md#L178)默认输出八项。用户只要可复制正文时省略空画布字段。用户设定字数时按其口径核对，压缩时优先删重复背景，保留身份、动作、终点和必需台词。
 2. **区分模式与平台支持。** 模式清单覆盖 T2V、I2V、V2V、R2V、首尾帧和续写。再明确视频编辑与动作参考的区别，检查首尾帧能否在指定时间内连接。分开记录用户要求、创作建议、工具已验证值和实际结果。
-3. **让创作意图可检查。** [提示词 12–16、34–53 行](../plugins/reelflow-test/skills/reelflow-seedance-prompt/SKILL.md#L12)有两种开头顺序。可在镜头说明中保留意图，让最终正文直接写可见行为。例如“高级感”可落实为“摄影机沿旋钮正面缓慢推近，左侧柔光在拉丝边缘收成一条窄亮线，最后一秒停在完整字标上”。
-4. **明确跨平台切换条件。** [摄影调度 43–47 行](../plugins/reelflow-test/skills/reelflow-camera-direction/SKILL.md#L43)提到切换 LibTV。明确仅在用户选择该平台且连接可用时执行。ReelFlow 暂不支持的部分保留为规划结果。
+3. **让创作意图可检查。** [提示词 12–16、34–53 行](../plugins/reelflow/skills/reelflow-seedance-prompt/SKILL.md#L12)有两种开头顺序。可在镜头说明中保留意图，让最终正文直接写可见行为。例如“高级感”可落实为“摄影机沿旋钮正面缓慢推近，左侧柔光在拉丝边缘收成一条窄亮线，最后一秒停在完整字标上”。
+4. **明确跨平台切换条件。** [摄影调度 43–47 行](../plugins/reelflow/skills/reelflow-camera-direction/SKILL.md#L43)提到切换 LibTV。明确仅在用户选择该平台且连接可用时执行。ReelFlow 暂不支持的部分保留为规划结果。
 
 ## 缺失能力
 

@@ -1,7 +1,7 @@
 {
-  "name": "reelflow-test",
-  "version": "0.4.1",
-  "description": "在 Codex 中连接 ReelFlow 测试环境进行画布创作。",
+  "name": "reelflow",
+  "version": "1.0.0",
+  "description": "在 Codex 中连接 ReelFlow 生产环境进行画布创作。",
   "author": {
     "name": "ReelFlow",
     "url": "https://github.com/reelflow-ai"
@@ -10,9 +10,9 @@
   "repository": "https://github.com/reelflow-ai/reelflow-marketplace",
   "skills": "./skills/",
   "interface": {
-    "displayName": "ReelFlow Test",
-    "shortDescription": "ReelFlow 测试环境画布和媒体创作",
-    "longDescription": "离线规划分镜、摄影机调度和 Seedance 2.5 提示词，逐镜追踪连续性与参考素材分工。通过 ReelFlow MCP 连接测试环境，读取项目和画布，核对节点更新、模型与报价。",
+    "displayName": "ReelFlow",
+    "shortDescription": "ReelFlow 生产环境画布和媒体创作",
+    "longDescription": "离线规划分镜、摄影机调度和 Seedance 2.5 提示词，逐镜追踪连续性与参考素材分工。通过 ReelFlow MCP 连接生产环境，读取项目和画布，核对节点更新、模型与报价。",
     "developerName": "ReelFlow",
     "category": "Creativity",
     "capabilities": [
