@@ -1,0 +1,252 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ReelFlow sequence v2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "shots",
+    "schema_version",
+    "sequence_id",
+    "sequence_revision",
+    "source_revision",
+    "created_at",
+    "updated_at"
+  ],
+  "properties": {
+    "schema_version": {"const": "2.0"},
+    "sequence_id": {"$ref": "#/$defs/text"},
+    "sequence_revision": {"type": "integer", "minimum": 1},
+    "source_revision": {"$ref": "#/$defs/text"},
+    "created_at": {"type": "string", "format": "date-time"},
+    "updated_at": {"type": "string", "format": "date-time"},
+    "project_id": {"$ref": "#/$defs/text"},
+    "workspace_id": {"$ref": "#/$defs/text"},
+    "canvas_id": {"$ref": "#/$defs/text"},
+    "confirmed": {"$ref": "#/$defs/list"},
+    "assumptions": {"$ref": "#/$defs/list"},
+    "rejected": {"$ref": "#/$defs/list"},
+    "total_s": {"type": "number", "exclusiveMinimum": 0},
+    "shots": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/shot"}}
+  },
+  "$defs": {
+    "text": {"type": "string", "pattern": "\\S"},
+    "list": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/text"}},
+    "state": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {"$ref": "#/$defs/text"},
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "allOf": [
+              {"$ref": "#/$defs/text"},
+              {"not": {"pattern": "^\\s*([Uu][Nn][Kk][Nn][Oo][Ww][Nn]|未知|不明|[Nn][Uu][Ll][Ll])\\s*$"}}
+            ]
+          },
+          {"type": "null"}
+        ]
+      }
+    },
+    "shot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["scene_id", "shot_id", "revision", "join", "purpose", "duration_s", "start", "end", "beats"],
+      "properties": {
+        "scene_id": {"$ref": "#/$defs/text"},
+        "shot_id": {"$ref": "#/$defs/text"},
+        "revision": {"type": "integer", "minimum": 1},
+        "join": {"enum": ["start", "continuous", "transition"]},
+        "bridge": {"$ref": "#/$defs/text"},
+        "overlap_s": {"type": "number", "minimum": 0},
+        "purpose": {"$ref": "#/$defs/text"},
+        "duration_s": {"type": "number", "exclusiveMinimum": 0},
+        "start": {"$ref": "#/$defs/state"},
+        "end": {"$ref": "#/$defs/state"},
+        "locks": {"$ref": "#/$defs/list"},
+        "camera": {"$ref": "#/$defs/text"},
+        "light": {"$ref": "#/$defs/text"},
+        "audio": {"$ref": "#/$defs/text"},
+        "beats": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/beat"}},
+        "take": {"$ref": "#/$defs/take"},
+        "prompt": {"$ref": "#/$defs/prompt"},
+        "delivery": {"$ref": "#/$defs/delivery"}
+      },
+      "if": {"properties": {"join": {"const": "transition"}}},
+      "then": {"required": ["bridge"]},
+      "dependentRequired": {"delivery": ["prompt"]}
+    },
+    "beat": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "start_s", "end_s", "action"],
+      "properties": {
+        "id": {"$ref": "#/$defs/text"},
+        "start_s": {"type": "number", "minimum": 0},
+        "end_s": {"type": "number", "exclusiveMinimum": 0},
+        "action": {"$ref": "#/$defs/text"},
+        "speaker": {"$ref": "#/$defs/text"},
+        "line": {"$ref": "#/$defs/text"},
+        "voice": {"enum": ["on_screen", "off_screen"]},
+        "framing": {"$ref": "#/$defs/text"}
+      },
+      "dependentRequired": {"line": ["speaker", "voice"], "speaker": ["line"], "voice": ["line"]},
+      "if": {"required": ["voice"], "properties": {"voice": {"const": "on_screen"}}},
+      "then": {"required": ["framing"]}
+    },
+    "take": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["revision", "source", "verdict"],
+      "properties": {
+        "revision": {"type": "integer", "minimum": 1},
+        "source": {"$ref": "#/$defs/text"},
+        "verdict": {"enum": ["accepted", "pending", "rejected"]},
+        "end": {"$ref": "#/$defs/state"},
+        "completed": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/completion"}},
+        "observed_beats": {"type": "array", "items": {"$ref": "#/$defs/beat"}}
+      },
+      "if": {"properties": {"verdict": {"const": "accepted"}}},
+      "then": {"required": ["end", "completed"]}
+    },
+    "reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tag", "role", "allow", "exclude"],
+      "properties": {
+        "tag": {"$ref": "#/$defs/text"},
+        "asset_id": {"$ref": "#/$defs/text"},
+        "role": {
+          "enum": [
+            "first",
+            "last",
+            "source",
+            "identity",
+            "product",
+            "space",
+            "motion",
+            "camera",
+            "timing",
+            "sound",
+            "style"
+          ]
+        },
+        "allow": {"$ref": "#/$defs/list", "minItems": 1},
+        "exclude": {"$ref": "#/$defs/list", "minItems": 1}
+      }
+    },
+    "prompt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "body", "revision", "references", "prompt_revision"],
+      "properties": {
+        "mode": {"enum": ["T2V", "I2V", "V2V", "R2V", "first_last", "continuation"]},
+        "body": {"$ref": "#/$defs/text"},
+        "revision": {"type": "integer", "minimum": 1},
+        "max_chars": {"type": "integer", "minimum": 1},
+        "references": {"type": "array", "items": {"$ref": "#/$defs/reference"}},
+        "requested": {
+          "type": "object",
+          "propertyNames": {"$ref": "#/$defs/text"},
+          "additionalProperties": {"$ref": "#/$defs/parameter"}
+        },
+        "suggested": {
+          "type": "object",
+          "propertyNames": {"$ref": "#/$defs/text"},
+          "additionalProperties": {"$ref": "#/$defs/parameter"}
+        },
+        "verified": {
+          "type": "object",
+          "propertyNames": {"$ref": "#/$defs/text"},
+          "additionalProperties": {"$ref": "#/$defs/parameter"}
+        },
+        "model_id": {"$ref": "#/$defs/text"},
+        "prompt_revision": {"type": "integer", "minimum": 1}
+      }
+    },
+    "delivery": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "revision",
+        "project_id",
+        "canvas_id",
+        "node_id",
+        "document_revision",
+        "status",
+        "workspace_id",
+        "sequence_revision",
+        "prompt_revision"
+      ],
+      "properties": {
+        "revision": {"type": "integer", "minimum": 1},
+        "project_id": {"$ref": "#/$defs/text"},
+        "workspace_id": {"$ref": "#/$defs/text"},
+        "canvas_id": {"$ref": "#/$defs/text"},
+        "node_id": {"$ref": "#/$defs/text"},
+        "document_revision": {"oneOf": [{"$ref": "#/$defs/text"}, {"type": "integer", "minimum": 0}]},
+        "source_node_ids": {"$ref": "#/$defs/list"},
+        "status": {"enum": ["saved", "partial", "unknown", "submitted", "running", "failed", "verified"]},
+        "request_id": {"$ref": "#/$defs/text"},
+        "task_id": {"$ref": "#/$defs/text"},
+        "evidence": {"$ref": "#/$defs/text"},
+        "sequence_revision": {"type": "integer", "minimum": 1},
+        "prompt_revision": {"type": "integer", "minimum": 1},
+        "model_id": {"$ref": "#/$defs/text"},
+        "quote_id": {"$ref": "#/$defs/text"},
+        "idempotency_key": {"$ref": "#/$defs/text"},
+        "edit_version": {"$ref": "#/$defs/text"},
+        "input_revision": {"$ref": "#/$defs/text"},
+        "result_id": {"$ref": "#/$defs/text"},
+        "config_fingerprint": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      },
+      "if": {"properties": {"status": {"const": "verified"}}},
+      "then": {
+        "required": ["evidence", "result_id", "task_id"]
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"status": {"enum": ["submitted", "running", "verified"]}}},
+          "then": {
+            "required": [
+              "model_id",
+              "quote_id",
+              "request_id",
+              "idempotency_key",
+              "config_fingerprint",
+              "edit_version",
+              "input_revision"
+            ]
+          }
+        }
+      ]
+    },
+    "completion": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "event_id": {"$ref": "#/$defs/text"},
+        "source_shot_id": {"$ref": "#/$defs/text"},
+        "source_revision": {"type": "integer", "minimum": 1},
+        "evidence_type": {"enum": ["user", "frame", "video"]}
+      },
+      "required": ["event_id", "source_shot_id", "source_revision", "evidence_type"]
+    },
+    "parameter": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "value": {"type": ["string", "number", "boolean"]},
+        "source": {"$ref": "#/$defs/text"},
+        "source_revision": {"$ref": "#/$defs/text"},
+        "verification_kind": {"enum": ["user", "proposal", "model_schema", "tool_result"]},
+        "verified_at": {"type": "string", "format": "date-time"}
+      },
+      "required": ["value", "source", "source_revision", "verification_kind"]
+    }
+  },
+  "dependentRequired": {
+    "project_id": ["workspace_id", "canvas_id"],
+    "workspace_id": ["project_id", "canvas_id"],
+    "canvas_id": ["project_id", "workspace_id"]
+  }
+}

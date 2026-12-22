@@ -1,4 +1,4 @@
 interface:
   display_name: "ReelFlow Seedance 提示词"
-  short_description: "生成结构清晰、可执行、可交接到画布的 Seedance 2.5 提示词"
-  default_prompt: "使用 $reelflow-seedance-prompt 把我的镜头方案改写成生产级 Seedance 2.5 提示词。"
+  short_description: "编写 Seedance 2.5 提示词，核对参考分工、动作时长与正文长度"
+  default_prompt: "使用 $reelflow-seedance-prompt 根据分镜写可直接复制的 Seedance 2.5 提示词。"

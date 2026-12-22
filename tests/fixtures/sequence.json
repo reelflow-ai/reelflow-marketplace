@@ -1,0 +1,74 @@
+{
+  "schema_version": "2.0",
+  "sequence_id": "door-demo",
+  "sequence_revision": 2,
+  "source_revision": "script-1",
+  "created_at": "2026-12-21T11:00:00Z",
+  "updated_at": "2026-12-21T12:00:00Z",
+  "confirmed": ["灰色外套", "窗在桌旁"],
+  "total_s": 8,
+  "shots": [
+    {
+      "scene_id": "room",
+      "shot_id": "S01",
+      "revision": 1,
+      "join": "start",
+      "purpose": "甲递出钥匙",
+      "duration_s": 2,
+      "start": {"key": "甲右手", "coat": "灰", "light": "窗光"},
+      "end": {"key": "桌心甲右手", "coat": "灰", "light": "窗光"},
+      "locks": ["coat", "light"],
+      "beats": [{"id": "offer", "start_s": 0, "end_s": 2, "action": "甲右手递到桌心停住"}],
+      "take": {
+        "revision": 1,
+        "source": "用户确认的第一镜尾帧",
+        "verdict": "accepted",
+        "end": {"key": "桌心甲右手", "coat": "灰", "light": "窗光"},
+        "completed": [{"event_id": "offer", "source_shot_id": "S01", "source_revision": 1, "evidence_type": "user"}]
+      }
+    },
+    {
+      "scene_id": "room",
+      "shot_id": "S02",
+      "revision": 1,
+      "join": "continuous",
+      "purpose": "乙接过钥匙",
+      "duration_s": 3,
+      "start": {"key": "桌心甲右手", "coat": "灰", "light": "窗光"},
+      "end": {"key": "乙左手", "coat": "灰", "light": "窗光"},
+      "locks": ["coat", "light"],
+      "beats": [{"id": "receive", "start_s": 0, "end_s": 3, "action": "乙左手握住匙柄后甲松手"}],
+      "take": {
+        "revision": 1,
+        "source": "用户确认第二镜已提前插入钥匙",
+        "verdict": "accepted",
+        "end": {"key": "锁中乙左手", "coat": "灰", "light": "窗光"},
+        "completed": [
+          {"event_id": "receive", "source_shot_id": "S02", "source_revision": 1, "evidence_type": "user"},
+          {"event_id": "insert", "source_shot_id": "S02", "source_revision": 1, "evidence_type": "user"}
+        ],
+        "observed_beats": [{"id": "insert", "start_s": 2, "end_s": 3, "action": "乙提前插入钥匙"}]
+      }
+    },
+    {
+      "scene_id": "room",
+      "shot_id": "S03",
+      "revision": 2,
+      "join": "continuous",
+      "purpose": "转动钥匙解锁",
+      "duration_s": 3,
+      "start": {"key": "锁中乙左手", "coat": "灰", "light": "窗光"},
+      "end": {"key": "已转到止点", "coat": "灰", "light": "窗光"},
+      "locks": ["coat", "light"],
+      "beats": [{"id": "turn", "start_s": 0, "end_s": 3, "action": "乙左手转动钥匙至止点"}],
+      "prompt": {
+        "revision": 2,
+        "mode": "continuation",
+        "references": [],
+        "max_chars": 80,
+        "body": "固定近景，窗光落在锁孔上。乙左手捏住已在锁中的匙柄，顺时针转至止点，锁舌轻响，手停住。",
+        "prompt_revision": 1
+      }
+    }
+  ]
+}

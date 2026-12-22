@@ -1,0 +1,4 @@
+interface:
+  display_name: "ReelFlow 摄影与调度"
+  short_description: "设计运镜、人物走位与对白节拍，检查视线轴和道具交接的连续性"
+  default_prompt: "使用 $reelflow-camera-direction 设计这个场景的机位与人物走位。"

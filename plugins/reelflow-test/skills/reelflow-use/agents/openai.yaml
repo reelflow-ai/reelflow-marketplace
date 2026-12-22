@@ -1,0 +1,4 @@
+interface:
+  display_name: "ReelFlow 画布操作"
+  short_description: "定位项目与画布，按需保存或更新节点，核对报价与本次任务状态"
+  default_prompt: "使用 $reelflow-use 查看我的 ReelFlow 项目和画布。"

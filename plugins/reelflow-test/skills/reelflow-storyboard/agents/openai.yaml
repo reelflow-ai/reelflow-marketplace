@@ -1,4 +1,4 @@
 interface:
   display_name: "ReelFlow 分镜"
-  short_description: "把故事拆成可执行的镜头、动作、摄影机和连续性方案"
-  default_prompt: "使用 $reelflow-storyboard 把我的创意或剧本整理成完整分镜和镜头调度方案。"
+  short_description: "把剧本拆成带时长的分镜，逐镜追踪实际动作终点与改稿影响"
+  default_prompt: "使用 $reelflow-storyboard 把剧本拆成分镜，检查相邻镜头的连续性。"

@@ -1,44 +1,31 @@
 ---
 name: reelflow-use
-description: Use when the user wants to read or edit ReelFlow projects, canvases, nodes, models, quotes, or stored media through the ReelFlow MCP connection.
+description: Use ReelFlow MCP for project or canvas discovery, node and asset changes, model lookup, pricing, account queries, or explicitly requested media execution and status. Skip for offline creative drafting.
 ---
 
-# ReelFlow 使用入口
+# ReelFlow 项目与画布操作
 
-通过当前连接的 ReelFlow MCP 工具完成项目、画布和媒体节点操作。
+负责所有 ReelFlow 在线操作。先按用户动词确定目标与停止点，再读取所需工具的当前输入、输出和副作用。插件仅连接测试环境。没有连接或授权时保留离线交付，说明哪些操作尚未完成。不要索取令牌、静默更换服务或上传无关素材。
 
-## 运行前检查
+## 意图决定停止点
 
-- 先确认 ReelFlow MCP 已连接并完成 OAuth 授权。
-- 需要项目操作时，先调用 `list_projects` 获取用户可访问的项目。
-- 使用项目时保留服务端返回的精确 `project_id`。
-- 读取画布后保留 `canvas_id`、`workspace_id` 和 `document_revision`。
-- 修改画布前使用服务端返回的版本字段，避免覆盖其他编辑。
+| 用户要什么 | 可以做什么 | 何时结束 |
+|---|---|---|
+| 分镜、文案、调度或交接草案 | 交给相应创作 Skill，已有输入足够时离线完成 | 给出所需内容，不访问画布 |
+| 查看项目、画布、模型、账户、进度 | 只读取相应对象 | 给出有来源的结果，不修改 |
+| 保存、新建、更新、绑定引用 | 只写授权对象，核实内容和关系 | 报告已保存、未完成项及本次未提交生成，停止询价和提交 |
+| 查询价格 | 对已确定的配置调用 `quote_node` | 给出费用、单位、数量和有效条件，缺失项标为未知，不提交 |
+| 实际生成媒体 | 核实工具能力、输入和费用，获得对应报价确认后才执行受支持的提交 | 仅按本次可关联的返回证据报告状态 |
 
-## 工具路由
+多项意图按用户明确范围组合。写提示词、保存、询价均不自动授权生成。若询价必须先创建节点但用户只要求询价，说明依赖并取得所需写入授权。若某写入本身触发生成或计费，按生成流程处理，不能用它完成纯保存。
 
-- 项目发现使用 `list_projects`。
-- 画布发现使用 `list_canvases`。
-- 画布读取使用 `get_canvas`。
-- 节点创建使用 `create_node`。
-- 节点更新使用 `update_node`。
-- 节点连线使用 `connect_nodes`。
-- 节点结果和状态使用 `get_node_status`。
-- 模型发现使用 `list_models`。
-- 生成前报价使用 `quote_node`。
-- 账户和余额查询使用 `get_account` 和 `get_balance`。
+## 受控执行
 
-## 写入和计费
+只读授权优先于所有写入与生成流程。涉及受控节点写入、报价或任务核验前必须读[宿主接口与证据](references/host.md)。受控分镜写入仅通过宿主已接入的 [guarded_canvas.py](scripts/guarded_canvas.py) 处理。无法执行校验、缺少授权或回读证据时停止对应步骤，保留离线草案。不能绕过入口直接写入或把决策输出当作执行结果。
 
-- 创建或修改画布前先读取最新版本。
-- 生成前先展示报价信息，并等待用户确认。
-- 不把报价当作生成结果。
-- 付费操作使用稳定的客户端请求标识，并避免未知状态下重复提交。
-- 当前测试插件只连接测试环境，不把测试地址替换成生产地址。
+## 定位与读写
 
-## 结果核验
-
-- 工具返回成功不等于媒体已经生成完成。
-- 使用 `get_node_status` 读取节点的运行状态和结果。
-- 有预览地址时，先确认状态和结果后再向用户报告完成。
-- 遇到版本冲突时重新读取对象，保留用户本次修改意图后再处理。
+- 在线前确认 OAuth 可用。按需使用 `list_projects`、`list_canvases`、`get_canvas`。已有明确标识时核实归属，重名或多个候选无法消歧时只询问影响目标的差异。保留真实 `project_id`、`workspace_id`、`canvas_id`、节点 ID 和 `document_revision`。只读账户用 `get_account`、`get_balance`，模型用 `list_models`。工具清单以当前连接为准。
+- 写入前读取[画布写入与恢复](references/canvas.md)。使用最新画布快照，区分 `create_node`、`update_node` 和 `connect_nodes`。先核对提交后所需的字段、版本和实际引用，再推进下一步。生成、超时、冲突及批量任务也按该文档处理。
+- 对生成请求，先确认当前工具明确支持相应的模型、模式和提交方式。若只支持报价或保存，说明未提交及缺少的能力，不为试探接口创建资源。用户另有保存要求时独立完成。不要推断存在时间线、脚本表、视频提交或导出工具。
+- 按需记录每个镜头的镜号与修订号、正文、目标及来源节点、版本、引用关系、报价对应配置、本次请求标识、任务和结果证据。离线空缺保留未知，不编造 ID。仅发送实时 Schema 接受的字段。对用户报告变化、未完成项和实际结果，隐藏凭证及不必要的内部数据。
