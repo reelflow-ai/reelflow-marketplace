@@ -1,6 +1,6 @@
 {
   "name": "reelflow-test",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "在 Codex 中连接 ReelFlow 测试环境进行画布创作。",
   "author": {
     "name": "ReelFlow",

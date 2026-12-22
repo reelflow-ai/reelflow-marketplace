@@ -6,7 +6,7 @@ ReelFlow 的 Codex Plugin 目录。当前提供测试环境插件 `reelflow-test
 
 | 插件 | MCP 地址 | 版本 |
 | --- | --- | --- |
-| `reelflow-test` | `https://mcp-test.reelflow.ai/mcp` | `0.4.0` |
+| `reelflow-test` | `https://mcp-test.reelflow.ai/mcp` | `0.4.1` |
 
 ## 安装
 
@@ -15,7 +15,7 @@ codex plugin marketplace add https://github.com/reelflow-ai/reelflow-marketplace
 codex plugin add reelflow-test@reelflow
 ```
 
-以上命令安装 GitHub 分支上已发布的内容。在线操作需完成 ReelFlow OAuth 授权。当前插件只连接测试环境。
+以上命令安装 GitHub 分支上已发布的内容。在线操作需完成 ReelFlow OAuth 授权。插件已内置测试环境的公共 OAuth 客户端和回环回调地址，用户无需手动填写客户端信息。默认只申请账号、模型、项目、画布和生成状态的读取权限。当前插件只连接测试环境。
 
 ## 随包 Skills
 

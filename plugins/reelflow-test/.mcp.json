@@ -3,7 +3,18 @@
     "reelflow-test": {
       "type": "http",
       "url": "https://mcp-test.reelflow.ai/mcp",
-      "tool_timeout_sec": 1200
+      "tool_timeout_sec": 1200,
+      "scopes": [
+        "account:read",
+        "model:read",
+        "project:read",
+        "canvas:read",
+        "generation:read"
+      ],
+      "oauth": {
+        "client_id": "reelflow-codex-test",
+        "callback_url": "http://127.0.0.1/callback"
+      }
     }
   }
 }
