@@ -62,29 +62,6 @@ plugins/reelflow/
 
 每个 Skill 包含 `SKILL.md`、`agents/openai.yaml` 和按场景加载的参考说明。四个目录之间有相对链接，分发时请保留完整插件目录。
 
-## 本地验收
+## 宿主集成
 
-可选的离线检查使用 Python 3.9 以上版本。安装开发依赖后，在仓库根目录运行以下命令。使用临时虚拟环境可避免改动系统 Python。
-
-```bash
-python3 -m venv /tmp/reelflow-check-env
-/tmp/reelflow-check-env/bin/python -m pip install -r tests/requirements.txt
-/tmp/reelflow-check-env/bin/python -B -m unittest discover -s tests -v
-/tmp/reelflow-check-env/bin/python -B plugins/reelflow/skills/reelflow-storyboard/scripts/validate_sequence.py tests/fixtures/sequence.json
-```
-
-[样例记录](tests/fixtures/sequence.json)演示第二镜提前完成动作后，第三镜如何从实际终点继续。当前采用 [v2 交接格式](plugins/reelflow/skills/reelflow-storyboard/references/continuity.md)。旧数据需核实事件来源并补齐序列信息，不能直接作为已验收的 v2 数据。决策脚本现在输出 JSON 对象，原先比较字符串的调用方需改读 `action`。
-
-[离线测试](tests/test_skills.py)和[模拟宿主测试](tests/test_gate.py)不访问线上服务。CI 配置涵盖 Python 3.12 与 3.13。另有[六个前向试用样例](tests/fixtures/creative-review.json)，包含输入、选用 Skill、回复、模拟调用计划和复核意见。复测时只给模型输入，独立评估动作连续性、参考隔离、字数与工具范围，允许不同措辞。模拟调用计划不代表实际执行轨迹。
-
-## 宿主集成与只读验收
-
-[受控写入入口](plugins/reelflow/skills/reelflow-use/scripts/guarded_canvas.py)提供宿主调用的 Python API。其授权范围、接口映射和证据规则见[宿主接入](plugins/reelflow/skills/reelflow-use/references/host.md)。宿主须注入可信的适配器和授权，并封闭绕过入口的写通道。仅安装插件不会替换原始 MCP 服务或自动强制执行本地脚本。当前入口不提交付费任务。
-
-本地 Codex CLI 已配置并授权 `reelflow` 时，可在 macOS 或 Linux 使用以下命令独立验证只读连接。它使用实验性 app-server 协议，只允许列模型、列项目、列首个项目的画布、读取首个画布摘要，不输出项目名称、标识或正文。缺少项目或画布时 `canvas_checked` 为 false。此命令不会在 CI 自动运行。
-
-```bash
-python3 -B tests/readonly_probe.py
-```
-
-在线保存回读、超时恢复、计费和实际成片质量需要在各自获授权的范围内另行验收。
+宿主按当前 MCP 服务实际返回的工具和权限执行操作。插件默认只申请读取权限。写入、上传、报价、生成和导出需要服务端提供对应工具、当前授权范围和用户明确请求。插件不会索取或保存用户 Token，也不会自动切换环境。
