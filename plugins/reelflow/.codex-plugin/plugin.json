@@ -12,12 +12,11 @@
   "interface": {
     "displayName": "ReelFlow",
     "shortDescription": "ReelFlow 生产环境画布和媒体创作",
-    "longDescription": "离线规划分镜、摄影机调度和 Seedance 2.5 提示词，逐镜追踪连续性与参考素材分工。通过 ReelFlow MCP 连接生产环境，读取项目和画布，核对节点更新、模型与报价。",
+    "longDescription": "离线规划分镜、摄影机调度和 Seedance 2.5 提示词，逐镜追踪连续性与参考素材分工。通过 ReelFlow MCP 连接生产环境，读取项目和画布，查看节点状态与可用模型。",
     "developerName": "ReelFlow",
     "category": "Creativity",
     "capabilities": [
       "Read",
-      "Write",
       "Interactive"
     ],
     "brandColor": "#6D5DFB",
@@ -26,7 +25,7 @@
     "composerIcon": "./assets/reelflow-icon.svg",
     "defaultPrompt": [
       "查看我在 ReelFlow 中的项目",
-      "读取 ReelFlow 画布并帮我创建节点",
+      "列出我的 ReelFlow 画布并查看节点状态",
       "查询 ReelFlow 可用的图片和视频模型",
       "把这个创意整理成 ReelFlow 分镜和镜头调度方案",
       "把这个镜头改写成生产级 Seedance 2.5 提示词"

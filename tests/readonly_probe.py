@@ -33,7 +33,7 @@ def client():
         raise RuntimeError("Codex app-server closed")
 
     try:
-        rpc("initialize", clientInfo=dict(name="reelflow_qa", title="ReelFlow QA", version="0.4.0"),
+        rpc("initialize", clientInfo=dict(name="reelflow_qa", title="ReelFlow QA", version="1.0.0"),
             capabilities=dict(experimentalApi=True))
         send(dict(method="initialized"))
         yield rpc

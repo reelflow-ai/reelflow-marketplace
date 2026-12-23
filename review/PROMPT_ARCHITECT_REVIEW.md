@@ -31,7 +31,7 @@ references/libtv-marketplace-reference/plugins/libtv/skills/
 Seedance 2.0 本地参考 Skill：
 
 ```text
-/Users/zmdsql/.codex/skills/seedance-20/
+~/.codex/skills/seedance-20/
 ```
 
 本次适配只参考方法和工作流结构，未直接复制 LibTV 或 Seedance 的完整文本。
